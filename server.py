@@ -221,4 +221,5 @@ if __name__ == "__main__":
     import uvicorn
 
     port = int(os.environ.get("PORT", "8080"))
-    uvicorn.run("server:app", host="127.0.0.1", port=port, reload=False)
+    host = os.environ.get("HOST", "0.0.0.0" if "PORT" in os.environ else "127.0.0.1")
+    uvicorn.run("server:app", host=host, port=port, reload=False)
