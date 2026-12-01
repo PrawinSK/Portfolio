@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.env
+portfolio_rag.db
+portfolio_rag.db-journal
+.DS_Store

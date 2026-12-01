@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.K. Prawin · PRAWIN.BOT — Gamified Career &amp; RAG Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="crt-active">
+  <!-- Scroll progress bar (CSS scroll-timeline with JS fallback) -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div class="crt-overlay" aria-hidden="true"></div>
+
+  <!-- Persistent Game + Bot HUD -->
+  <header class="hud" id="hud">
+    <div class="hud-left">
+      <a href="#hero" class="brand-badge" title="Back to start">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="pixel-font">PRAWIN.BOT</span>
+      </a>
+      <div class="hud-chapter" id="hud-chapter">
+        <span class="chapter-tag" id="hud-level-tag">BOOT</span>
+        <span class="chapter-years" id="hud-years">2022–2027</span>
+      </div>
+    </div>
+
+    <nav class="level-nav" aria-label="Career levels and RAG bot">
+      <button type="button" class="lvl-btn active" data-target="hero" title="Intro">0</button>
+      <button type="button" class="lvl-btn" data-level="1" title="Level 1: The Spark">1</button>
+      <button type="button" class="lvl-btn" data-level="2" title="Level 2: Pivot to Mastery">2</button>
+      <button type="button" class="lvl-btn" data-level="3" title="Level 3: Icanio Technologies">3</button>
+      <button type="button" class="lvl-btn" data-level="4" title="Level 4: AXON, CNN & Tritech">4</button>
+      <button type="button" class="lvl-btn" data-level="5" title="Level 5: Leadership & GSA">5</button>
+      <button type="button" class="lvl-btn danger" data-level="6" title="Level 6: Resilience Trial">6</button>
+      <button type="button" class="lvl-btn" data-level="7" title="Level 7: 2027 Next Quest">7</button>
+      <button type="button" class="lvl-btn rag-pill" data-target="level-8-rag" title="Level 8: RAG Chatbot">8·RAG</button>
+    </nav>
+
+    <div class="hud-right">
+      <div class="hearts" id="hud-hearts" aria-label="Morale hearts">
+        <span class="heart full">♥</span>
+        <span class="heart full">♥</span>
+        <span class="heart full">♥</span>
+      </div>
+      <div class="skill-counter" title="Unlocked skills">
+        <span class="pixel-font">SKILLS</span>
+        <span id="hud-skill-count">0 / 0</span>
+      </div>
+      <button type="button" class="hud-toggle" id="btn-sound" aria-pressed="false" title="Toggle 8-bit sound">SND</button>
+      <button type="button" class="hud-toggle" id="btn-crt" aria-pressed="true" title="Toggle CRT scanlines">CRT</button>
+      <button type="button" class="hud-toggle admin-btn" id="btn-admin" title="Admin Knowledge Editor">
+        <span id="admin-lock-icon">🔒</span> ADMIN
+      </button>
+    </div>
+  </header>
+
+  <!-- SECTION 0: Hero / Boot Screen -->
+  <section id="hero" class="hero-section">
+    <div class="hero-grid">
+      <!-- Left: Player Identity Card (Real Photo + Pixel Miniature) -->
+      <div class="player-card">
+        <div class="player-card-header">
+          <span class="pixel-font">PLAYER 1 // S.K. PRAWIN</span>
+          <span class="badge-live">2027 READY</span>
+        </div>
+
+        <div class="avatar-showcase">
+          <div class="photo-frame">
+            <img src="/assets/prawin.jpg" alt="S.K. Prawin portrait" class="real-photo" />
+            <span class="frame-tag">REAL</span>
+          </div>
+          <div class="sync-arrow" aria-hidden="true">⇄</div>
+          <div class="pixel-frame">
+            <canvas id="hero-sprite-canvas" width="120" height="140" aria-label="Pixel miniature of Prawin"></canvas>
+            <span class="frame-tag">MINIATURE</span>
+          </div>
+        </div>
+
+        <h1 class="hero-name">S.K. Prawin</h1>
+        <p class="hero-role">Software Development Engineer (SDE) – AI/ML</p>
+        <p class="hero-edu">B.Tech. Information Technology (2023–2027) · CGPA 8.1/10<br/>Dr. Sivanthi Aditanar College of Engineering</p>
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <strong>7 LEVELS</strong>
+            <span>2022 → 2027 Journey</span>
+          </div>
+          <div class="stat-box">
+            <strong>3 STINTS</strong>
+            <span>Icanio On-Site AI/ML</span>
+          </div>
+          <div class="stat-box">
+            <strong>AXON + CNN</strong>
+            <span>Shipped AI Systems</span>
+          </div>
+          <div class="stat-box">
+            <strong>GSA + NEC</strong>
+            <span>Leader &amp; 1st Prize</span>
+          </div>
+        </div>
+
+        <div class="hero-links">
+          <a href="mailto:prawinsk2005@gmail.com" class="chip-link">✉ Email</a>
+          <a href="tel:+917708977037" class="chip-link">☎ +91 7708977037</a>
+          <a href="https://www.linkedin.com/in/prawin-s-k-b0a747292/" target="_blank" rel="noopener noreferrer" class="chip-link">in LinkedIn</a>
+          <a href="https://github.com/PrawinSK" target="_blank" rel="noopener noreferrer" class="chip-link">⌘ GitHub</a>
+          <a href="https://axon-ui.onrender.com/" target="_blank" rel="noopener noreferrer" class="chip-link accent">⚡ AXON Live</a>
+        </div>
+      </div>
+
+      <!-- Right: Chatbot Welcome Console -->
+      <div class="hero-chat-card">
+        <div class="chat-window-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="mono">PRAWIN.BOT — INTERACTIVE PORTFOLIO SHELL</span>
+          <span class="rag-ready-pill" id="hero-rag-pill">RAG INDEXED</span>
+        </div>
+
+        <div class="hero-chat-stream" id="hero-chat-stream">
+          <div class="bot-msg">
+            <div class="msg-avatar">🤖</div>
+            <div class="msg-bubble">
+              <div class="msg-meta">PRAWIN.BOT · SYSTEM</div>
+              <p>Welcome! Want to see how a 12th-grade student inspired by lockdown AI evolved into an AI/ML Engineer building <strong>AXON</strong>, <strong>CNN Face Attendance</strong>, and <strong>Tritech</strong>?</p>
+            </div>
+          </div>
+          <div class="bot-msg">
+            <div class="msg-avatar">🕹️</div>
+            <div class="msg-bubble">
+              <div class="msg-meta">GAME CONTROLS</div>
+              <p><strong>Scroll down</strong> or press <strong>→ / D</strong> to walk my miniature across <strong>Levels 1–7</strong>. At the end of Level 7, <strong>Level 8 unlocks a live RAG Chatbot</strong> trained on my entire story &amp; resume (editable only by Admin Prawin).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-quick-actions">
+          <button type="button" class="btn-primary" id="btn-start-quest">▶ PLAY LEVEL 1–7 QUEST</button>
+          <button type="button" class="btn-secondary" id="btn-jump-rag">💬 SKIP TO LEVEL 8 RAG BOT</button>
+        </div>
+
+        <form class="hero-mini-ask" id="hero-mini-ask">
+          <input type="text" id="hero-ask-input" placeholder="Or ask PRAWIN.BOT right now (e.g., Tell me about AXON)..." aria-label="Ask Prawin Bot" />
+          <button type="submit">ASK</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <span>SCROLL OR PRESS → TO START LEVEL 1</span>
+      <div class="mouse-icon" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <!-- SECTIONS 1–7: Scroll-Driven Side-Scroller World + Chatbot Narrator -->
+  <section id="quest-world" class="quest-world" aria-label="Gamified career timeline Levels 1 to 7">
+    <div class="quest-sticky">
+      <!-- Top Interactive Canvas Stage -->
+      <div class="stage-frame">
+        <canvas id="world-canvas" width="1280" height="430"></canvas>
+
+        <!-- Accessible Floating Milestone Info & Quest Action -->
+        <div class="stage-overlay-top">
+          <div class="stage-title-card">
+            <span class="stage-age" id="stage-age">AGE 17–18 · ORIGIN</span>
+            <h2 id="stage-title">Level 1: The Spark &amp; The Launchpad</h2>
+            <p id="stage-sub">Lockdown AI Awakening -&gt; B.Tech IT</p>
+          </div>
+
+          <div class="stage-quest-box" id="stage-quest-box">
+            <button type="button" class="quest-action-btn" id="btn-quest-action">
+              <span class="kbd">F</span> <span id="quest-btn-label">IGNITE AI SPARK</span>
+            </button>
+            <div class="quest-links" id="stage-links"></div>
+          </div>
+        </div>
+
+        <div class="stage-controls-hint">
+          <span>← / → WALK</span>
+          <span>SCROLL PROGRESS</span>
+          <span>[F] MINI-QUEST</span>
+        </div>
+      </div>
+
+      <!-- Integrated Chatbot Narrator Dock + Inventory -->
+      <div class="bot-dock">
+        <div class="bot-dock-main">
+          <div class="bot-avatar-pill">
+            <canvas id="dock-sprite-canvas" width="48" height="48" aria-hidden="true"></canvas>
+            <div>
+              <strong id="dock-speaker">PRAWIN.BOT</strong>
+              <span class="mood-chip" id="dock-mood">CURIOUS</span>
+            </div>
+          </div>
+
+          <div class="bot-dialogue-box" aria-live="polite">
+            <p id="dock-dialogue">Loading story...</p>
+            <div class="dock-story-toggle">
+              <button type="button" class="mini-chip" id="btn-read-full-story">📖 Read Full Level Log</button>
+              <button type="button" class="mini-chip" id="btn-ask-about-level">💬 Ask RAG about this Level</button>
+              <button type="button" class="mini-chip accent" id="btn-next-level">Next Level →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="inventory-bar">
+          <span class="inv-label pixel-font">INVENTORY</span>
+          <div class="inv-items" id="inventory-items"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Driver Track (7 chapters for scroll-driven progression) -->
+    <div id="quest-track" class="quest-track" aria-hidden="true">
+      <div class="track-step" data-level="1"></div>
+      <div class="track-step" data-level="2"></div>
+      <div class="track-step" data-level="3"></div>
+      <div class="track-step" data-level="4"></div>
+      <div class="track-step" data-level="5"></div>
+      <div class="track-step" data-level="6"></div>
+      <div class="track-step" data-level="7"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: Level 8 — Full RAG Chatbot Trained on Levels 1–7 + Resume -->
+  <section id="level-8-rag" class="rag-section">
+    <div class="rag-container">
+      <div class="rag-header-banner">
+        <div>
+          <span class="rag-level-badge pixel-font">LEVEL 08 // FINAL BOSS &amp; AI CORE</span>
+          <h2>PRAWIN.RAG — Portfolio Chatbot</h2>
+          <p>Trained &amp; indexed dynamically on Levels 1–7, Resume, AXON, Smart Attendance System, Tritech &amp; Contact Links. <strong>Only Admin (Prawin)</strong> can edit the knowledge base.</p>
+        </div>
+        <div class="rag-header-actions">
+          <span class="rag-mode-pill" id="rag-mode-pill">HYBRID TF-IDF RAG</span>
+          <button type="button" class="btn-outline" id="btn-rag-admin">🔒 Admin Edit Data</button>
+        </div>
+      </div>
+
+      <div class="rag-workspace">
+        <!-- Left Sidebar: Indexed Knowledge Explorer & Direct Links -->
+        <aside class="rag-sidebar">
+          <div class="sidebar-block">
+            <div class="sidebar-title">
+              <span>KNOWLEDGE BASE</span>
+              <span class="count-pill" id="rag-chunk-count">0 chunks</span>
+            </div>
+            <div class="chunk-list" id="rag-chunk-list"></div>
+          </div>
+
+          <div class="sidebar-block">
+            <div class="sidebar-title"><span>PROJECTS &amp; CONTACT</span></div>
+            <div class="sidebar-links">
+              <a href="https://axon-ui.onrender.com/" target="_blank" rel="noopener noreferrer">⚡ AXON Live App</a>
+              <a href="https://github.com/PrawinSK/AXON_Portal" target="_blank" rel="noopener noreferrer">⌘ AXON GitHub</a>
+              <a href="https://github.com/PrawinSK/Student-Attendence-System-AI" target="_blank" rel="noopener noreferrer">📷 CNN Attendance GitHub</a>
+              <a href="https://github.com/PrawinSK" target="_blank" rel="noopener noreferrer">⌘ GitHub Profile</a>
+              <a href="https://www.linkedin.com/in/prawin-s-k-b0a747292/" target="_blank" rel="noopener noreferrer">in LinkedIn</a>
+              <a href="mailto:prawinsk2005@gmail.com">✉ prawinsk2005@gmail.com</a>
+              <a href="tel:+917708977037">☎ +91 7708977037</a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Main Chat Interface -->
+        <div class="rag-chat-panel">
+          <div class="rag-chat-messages" id="rag-chat-messages" aria-live="polite">
+            <div class="chat-msg bot">
+              <img src="/assets/prawin.jpg" alt="Prawin" class="chat-msg-photo" />
+              <div class="chat-msg-body">
+                <div class="chat-msg-head">
+                  <strong>PRAWIN.RAG</strong>
+                  <span>Indexed on Levels 1–7 + Resume</span>
+                </div>
+                <p>You cleared all 7 levels! I am Prawin's RAG portfolio assistant. Ask me anything about his journey from 2022 to 2027, his projects (<strong>AXON</strong>, <strong>CNN Smart Attendance</strong>, <strong>Tritech</strong>), internships at <strong>Icanio Technologies</strong>, or how to hire him.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rag-prompts">
+            <button type="button" class="prompt-chip" data-q="Tell me about AXON and share the live link">Tell me about AXON</button>
+            <button type="button" class="prompt-chip" data-q="How does the CNN Smart Attendance System work?">CNN Attendance System</button>
+            <button type="button" class="prompt-chip" data-q="What did Prawin do at Icanio Technologies?">Icanio Internships</button>
+            <button type="button" class="prompt-chip" data-q="What happened in Level 6 (2026) and why did he pivot in 2024?">2024 Pivot &amp; 2026 Resilience</button>
+            <button type="button" class="prompt-chip" data-q="What are Prawin's contact details, LinkedIn, and GitHub?">Contact &amp; Links</button>
+          </div>
+
+          <form class="rag-input-row" id="rag-chat-form">
+            <input type="text" id="rag-chat-input" placeholder="Ask PRAWIN.RAG anything about S.K. Prawin..." autocomplete="off" required />
+            <button type="submit" id="rag-send-btn">SEND ↵</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Native <dialog> for Full Level Story Log -->
+  <dialog id="story-dialog" closedby="any" aria-labelledby="story-dialog-title">
+    <div class="dialog-head">
+      <h1 id="story-dialog-title">Level Log</h1>
+      <form method="dialog"><button type="submit" class="close-x" aria-label="Close">✕</button></form>
+    </div>
+    <div class="dialog-body" id="story-dialog-body"></div>
+    <form method="dialog" class="dialog-foot">
+      <button type="submit" class="btn-secondary" autofocus>Close</button>
+    </form>
+  </dialog>
+
+  <!-- Native <dialog> for Admin-Only Login & Knowledge Base CMS -->
+  <dialog id="admin-dialog" closedby="any" aria-labelledby="admin-dialog-title">
+    <div class="dialog-head">
+      <h1 id="admin-dialog-title">🔐 Admin Knowledge Base Control (Prawin Only)</h1>
+      <form method="dialog"><button type="submit" class="close-x" aria-label="Close">✕</button></form>
+    </div>
+
+    <!-- Login View -->
+    <div id="admin-login-view" class="dialog-body">
+      <p class="muted">Only the portfolio owner (S.K. Prawin) can modify Level 1–7 stories or edit RAG knowledge chunks.</p>
+      <form id="admin-login-form" class="admin-form">
+        <label for="admin-passcode-input">Admin Passcode</label>
+        <input type="password" id="admin-passcode-input" placeholder="Enter admin passcode..." autocomplete="current-password" required autofocus />
+        <p class="error-msg" id="admin-login-error" role="alert"></p>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Unlock Admin CMS</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Authenticated CMS View -->
+    <div id="admin-cms-view" class="dialog-body hidden">
+      <div class="cms-toolbar">
+        <div class="cms-tabs" role="tablist">
+          <button type="button" class="cms-tab active" data-tab="levels">Levels 1–7</button>
+          <button type="button" class="cms-tab" data-tab="chunks">RAG Chunks</button>
+          <button type="button" class="cms-tab" data-tab="security">Passcode</button>
+        </div>
+        <button type="button" class="btn-outline small" id="btn-admin-logout">Logout</button>
+      </div>
+
+      <!-- Tab 1: Edit Levels -->
+      <div id="tab-levels" class="cms-pane">
+        <div class="cms-row">
+          <label for="cms-level-select">Select Level</label>
+          <select id="cms-level-select"></select>
+        </div>
+        <form id="cms-level-form" class="admin-form">
+          <div class="two-col">
+            <div>
+              <label for="cms-lvl-years">Years</label>
+              <input type="text" id="cms-lvl-years" required />
+            </div>
+            <div>
+              <label for="cms-lvl-age">Age / Stage Label</label>
+              <input type="text" id="cms-lvl-age" required />
+            </div>
+          </div>
+          <div class="two-col">
+            <div>
+              <label for="cms-lvl-title">Title</label>
+              <input type="text" id="cms-lvl-title" required />
+            </div>
+            <div>
+              <label for="cms-lvl-sub">Subtitle</label>
+              <input type="text" id="cms-lvl-sub" required />
+            </div>
+          </div>
+          <label for="cms-lvl-dialogue">Bot Short Dialogue</label>
+          <textarea id="cms-lvl-dialogue" rows="2" required></textarea>
+          <label for="cms-lvl-story">Full Level Story (Indexed into RAG)</label>
+          <textarea id="cms-lvl-story" rows="4" required></textarea>
+          <label for="cms-lvl-skills">Skills (comma-separated)</label>
+          <input type="text" id="cms-lvl-skills" />
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Save Level &amp; Re-Index RAG</button>
+            <span class="save-toast" id="cms-level-status"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tab 2: Manage RAG Chunks -->
+      <div id="tab-chunks" class="cms-pane hidden">
+        <form id="cms-chunk-form" class="admin-form">
+          <input type="hidden" id="cms-chunk-id" />
+          <div class="two-col">
+            <div>
+              <label for="cms-chunk-title">Chunk Title</label>
+              <input type="text" id="cms-chunk-title" placeholder="e.g., New 2027 Internship Offer" required />
+            </div>
+            <div>
+              <label for="cms-chunk-cat">Category</label>
+              <input type="text" id="cms-chunk-cat" placeholder="Projects / Experience / FAQ" required />
+            </div>
+          </div>
+          <label for="cms-chunk-content">Knowledge Content</label>
+          <textarea id="cms-chunk-content" rows="3" placeholder="Write facts the RAG chatbot should retrieve..." required></textarea>
+          <label for="cms-chunk-tags">Search Keywords / Tags</label>
+          <input type="text" id="cms-chunk-tags" placeholder="e.g., python fastapi rag internship" />
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="cms-chunk-submit">Add &amp; Index Chunk</button>
+            <button type="button" class="btn-secondary hidden" id="cms-chunk-cancel">Cancel Edit</button>
+            <span class="save-toast" id="cms-chunk-status"></span>
+          </div>
+        </form>
+        <div class="cms-chunk-list" id="cms-chunk-list"></div>
+      </div>
+
+      <!-- Tab 3: Passcode -->
+      <div id="tab-security" class="cms-pane hidden">
+        <form id="cms-passcode-form" class="admin-form">
+          <label for="cms-cur-pass">Current Passcode</label>
+          <input type="password" id="cms-cur-pass" required />
+          <label for="cms-new-pass">New Passcode (min 4 chars)</label>
+          <input type="password" id="cms-new-pass" minlength="4" required />
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Update Admin Passcode</button>
+            <span class="save-toast" id="cms-pass-status"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/static/sprites.js"></script>
+  <script type="module" src="/static/rag-chat.js"></script>
+  <script type="module" src="/static/admin.js"></script>
+  <script type="module" src="/static/game.js"></script>
+</body>
+</html>
